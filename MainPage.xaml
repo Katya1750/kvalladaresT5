@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="kvalladaresT5.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Entry x:Name="nombre"
+                   Placeholder="Ingrese su nombre"
+                   FontSize="16"></Entry>
+
+            <Button Text="Agregar usuario" 
+                   Clicked="Button_ClickedAgregar"
+                    Background="#4caf50"
+                    TextColor="White"></Button>
+
+            <Button Text="Listar Personas" 
+                   Clicked="Button_ClickedListar"
+                    Background="#2196f3"
+                    TextColor="White"></Button>
+
+            <ListView x:Name="personaListView"
+                      Margin="0,20,0,0"
+                      HeightRequest="300"
+                      ItemSelected="personaListView_ItemSelected"
+                      >
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <TextCell Text="{Binding nombre}" Detail="{Binding id}"/>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Actualizar"
+                        Clicked="Button_ClickedActualizar"
+                        BackgroundColor="#FFC107"
+                        TextColor="Black"/>
+
+                <Button Text="Eliminar"
+                        Clicked="Button_ClickedEliminar"
+                        BackgroundColor="#F44336"
+                        TextColor="White"/>
+
+
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
